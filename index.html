@@ -45,19 +45,30 @@
     <main>
         <!-- ===== HERO ===== -->
         <section class="hero" id="hero">
-            <div class="hero__photo">
-                <img src="img/personal/profile-hero.jpg" alt="Nguyen Hoai Nam" />
-            </div>
-            <a href="#projects" class="hero__arrow" aria-label="See projects">
-                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
-            </a>
-            <div class="marquee hero__marquee" aria-hidden="true">
-                <div class="marquee__track">
-                    <span>Full-stack Developer —&nbsp;Frontend &amp; UI —&nbsp;</span>
-                    <span>Full-stack Developer —&nbsp;Frontend &amp; UI —&nbsp;</span>
+            <div class="container hero__grid">
+                <div class="hero__text">
+                    <p class="hero__hello"><span class="hero__dot"></span>Available for work · Hung Yen, Viet Nam</p>
+                    <p class="hero__name">Hi, I'm Nguyen Hoai Nam</p>
+                    <h1 class="hero__title">Full-Stack<br><span>Developer</span></h1>
+                    <p class="hero__lead">I build clean, responsive web apps with React and Node.js, from the
+                        interface down to the API.</p>
+                    <div class="hero__actions">
+                        <a href="#projects" class="btn btn--dark">View my work
+                            <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                        </a>
+                        <a href="#contact" class="btn btn--ghost">Contact me</a>
+                    </div>
+                </div>
+
+                <div class="hero__gallery" aria-label="Photos of Nguyen Hoai Nam">
+                    <figure class="shot shot--left"><img src="img/personal/profile-lake.jpg"
+                            alt="Nam by the lake" /></figure>
+                    <figure class="shot shot--right"><img src="img/personal/profile-cafe.jpg"
+                            alt="Nam at a cafe" /></figure>
+                    <figure class="shot shot--main"><img src="img/personal/profile-hero.jpg"
+                            alt="Nguyen Hoai Nam" /></figure>
                 </div>
             </div>
-            <h1 class="sr-only">Nguyen Hoai Nam, Full-stack Developer</h1>
         </section>
 
         <!-- ===== INTRO / ABOUT ===== -->
@@ -313,28 +324,52 @@
                     <button class="contact__cta" id="openForm" type="button">Get in touch</button>
                 </div>
                 <div class="contact__line"></div>
-                <div class="contact__info">
-                    <div><span>Email</span><a href="mailto:hoainguyennam10@gmail.com">hoainguyennam10@gmail.com</a>
-                    </div>
-                    <div><span>GitHub</span><a href="https://github.com/NamhocFPT" target="_blank"
-                            rel="noopener">github.com/NamhocFPT</a></div>
-                    <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/namhocfpt" target="_blank"
-                            rel="noopener">linkedin.com/in/namhocfpt</a></div>
-                </div>
 
-                <form action="https://formsubmit.co/hoainguyennam10@gmail.com" method="POST" class="contact__form"
-                    id="contactForm">
-                    <input type="hidden" name="_subject" value="New submission from Portfolio Contact Form!">
-                    <input type="hidden" name="_captcha" value="false">
-                    <div class="form-row">
-                        <label class="field"><span>Your name*</span><input type="text" name="name" required /></label>
-                        <label class="field"><span>Your email*</span><input type="email" name="email"
-                                required /></label>
+                <div class="contact__body">
+                    <div class="contact__info">
+                        <div class="contact__mail">
+                            <span>Email me directly</span>
+                            <a href="mailto:hoainguyennam10@gmail.com">hoainguyennam10@gmail.com</a>
+                        </div>
+                        <div><span>GitHub</span><a href="https://github.com/NamhocFPT" target="_blank"
+                                rel="noopener">github.com/NamhocFPT</a></div>
+                        <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/namhocfpt" target="_blank"
+                                rel="noopener">linkedin.com/in/namhocfpt</a></div>
+                        <p class="contact__hint">Or leave your details in the form and I'll get back to you within
+                            24 hours.</p>
                     </div>
-                    <label class="field"><span>Message*</span><textarea name="message" rows="4"
-                            required></textarea></label>
-                    <button type="submit" class="btn-send">Send message</button>
-                </form>
+
+                    <form action="https://formsubmit.co/hoainguyennam10@gmail.com" method="POST"
+                        class="contact__form" id="contactForm" data-animate>
+                        <input type="hidden" name="_subject" value="New job / project inquiry from your portfolio">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_template" value="table">
+                        <input type="text" name="_honey" class="sr-only" tabindex="-1" autocomplete="off">
+                        <div class="form-row">
+                            <label class="field"><span>Your name*</span><input type="text" name="name"
+                                    required /></label>
+                            <label class="field"><span>Your email*</span><input type="email" name="email"
+                                    required /></label>
+                        </div>
+                        <div class="form-row">
+                            <label class="field"><span>Company</span><input type="text" name="company" /></label>
+                            <label class="field"><span>I'm reaching out about</span>
+                                <select name="topic">
+                                    <option>Full-time job</option>
+                                    <option>Freelance project</option>
+                                    <option>Data annotation work</option>
+                                    <option>Something else</option>
+                                </select>
+                            </label>
+                        </div>
+                        <label class="field"><span>Message*</span><textarea name="message" rows="5"
+                                placeholder="Tell me about the role or project..." required></textarea></label>
+                        <div class="form-foot">
+                            <button type="submit" class="btn-send">Send message</button>
+                            <p class="form-status" id="formStatus" role="status"></p>
+                        </div>
+                    </form>
+                </div>
             </div>
         </section>
     </main>
@@ -394,12 +429,37 @@
             });
         });
 
-        // "Get in touch" reveals the form
+        // "Get in touch" jumps to the form
         const form = document.getElementById('contactForm');
         document.getElementById('openForm').addEventListener('click', () => {
-            form.classList.add('is-open');
             form.scrollIntoView({ behavior: 'smooth', block: 'center' });
             setTimeout(() => form.querySelector('input[name="name"]').focus({ preventScroll: true }), 400);
+        });
+
+        // Send the form without leaving the page
+        const status = document.getElementById('formStatus');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = form.querySelector('.btn-send');
+            btn.disabled = true;
+            status.className = 'form-status';
+            status.textContent = 'Sending...';
+            try {
+                const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+                    method: 'POST',
+                    headers: { 'Accept': 'application/json' },
+                    body: new FormData(form)
+                });
+                if (!res.ok) throw new Error();
+                form.reset();
+                status.classList.add('is-ok');
+                status.textContent = 'Thanks! Your message has been sent.';
+            } catch {
+                status.classList.add('is-err');
+                status.innerHTML = 'Could not send right now. Please email <a href="mailto:hoainguyennam10@gmail.com">hoainguyennam10@gmail.com</a>.';
+            } finally {
+                btn.disabled = false;
+            }
         });
     </script>
 </body>
