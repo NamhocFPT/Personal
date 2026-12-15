@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Portfolio of Nguyen Hoai Nam - Front-end Developer & UI Designer" />
+    <meta name="description"
+        content="Nguyen Hoai Nam - Full-stack Developer & AI Data Annotation. React, Node.js, 2D/3D data labeling and annotation tooling (LabelForge)." />
     <title>Nguyen Hoai Nam | Portfolio</title>
     <link rel="icon" href="img/personal/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="global.css" />
@@ -12,438 +13,407 @@
 </head>
 
 <body>
-    <!-- ===== NAVBAR ===== -->
-    <nav class="navbar" id="navbar">
-        <div class="navbar__inner container">
-            <a href="#" class="navbar__logo">
-                <span class="logo-text">N</span>
-                <span class="logo-dot">.</span>
-            </a>
-            <div class="navbar__links">
-                <a href="#about" class="navbar__link">About me</a>
-                <a href="#skills" class="navbar__link">Skills</a>
-                <a href="#portfolio" class="navbar__link">My Projects</a>
-                <a href="#contact" class="navbar__link navbar__link--cta">CONTACT ME</a>
-            </div>
-            <button class="navbar__toggle" id="navToggle" aria-label="Toggle menu">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-        </div>
+    <!-- ===== TOP BAR ===== -->
+    <header class="topbar" id="topbar">
+        <a href="#hero" class="topbar__brand">© Code by Nam</a>
+        <p class="topbar__tagline">Full-stack developer crafting clean, responsive web apps with React and
+            Node.js.</p>
+    </header>
+
+    <!-- ===== FLOATING DOCK NAV ===== -->
+    <nav class="dock" aria-label="Main navigation">
+        <a href="#hero" class="dock__item" data-label="Home" aria-label="Home">
+            <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" /></svg>
+        </a>
+        <a href="#about" class="dock__item" data-label="About" aria-label="About">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
+        </a>
+        <a href="#experience" class="dock__item" data-label="Experience" aria-label="Experience">
+            <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+        </a>
+        <a href="#skills" class="dock__item" data-label="Skills" aria-label="Skills">
+            <svg viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5Z" /><path d="m2 17 10 5 10-5M2 12l10 5 10-5" /></svg>
+        </a>
+        <a href="#projects" class="dock__item" data-label="Projects" aria-label="Projects">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>
+        </a>
+        <a href="#contact" class="dock__item" data-label="Contact" aria-label="Contact">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v12H8l-4 4z" /></svg>
+        </a>
     </nav>
 
-    <!-- ===== HERO SECTION ===== -->
-    <section class="hero" id="hero">
-        <div class="hero__content container">
-            <div class="hero__text">
-                <p class="hero__greeting" data-animate="fade-up">Hi, I am</p>
-                <h1 class="hero__name" data-animate="fade-up" data-delay="100" style="white-space: nowrap;">Nguyen Hoai
-                    Nam</h1>
-                <p class="hero__role" data-animate="fade-up" data-delay="200">Frontend Developer & UI Designer</p>
-                <p class="hero__description" data-animate="fade-up" data-delay="300">
-                    A curious builder who loves turning designs into clean code, eager to learn, adapt, and grow with
-                    new challenges.
+    <main>
+        <!-- ===== HERO ===== -->
+        <section class="hero" id="hero">
+            <div class="hero__photo">
+                <img src="img/personal/profile-hero.jpg" alt="Nguyen Hoai Nam" />
+            </div>
+            <a href="#projects" class="hero__arrow" aria-label="See projects">
+                <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </a>
+            <div class="marquee hero__marquee" aria-hidden="true">
+                <div class="marquee__track">
+                    <span>Full-stack Developer —&nbsp;Frontend &amp; UI —&nbsp;</span>
+                    <span>Full-stack Developer —&nbsp;Frontend &amp; UI —&nbsp;</span>
+                </div>
+            </div>
+            <h1 class="sr-only">Nguyen Hoai Nam, Full-stack Developer</h1>
+        </section>
+
+        <!-- ===== INTRO / ABOUT ===== -->
+        <section class="intro section" id="about">
+            <div class="container intro__grid">
+                <p class="intro__lead" data-animate>
+                    Hi, I'm <strong>Nguyen Hoai Nam</strong>. A Software Engineering graduate from FPT University who
+                    turns designs into clean, fast and reliable web products, from the interface down to the
+                    API.
                 </p>
-                <div class="hero__socials" data-animate="fade-up" data-delay="400">
-                    <a href="mailto:hoainguyennam10@gmail.com" class="hero__social-link" aria-label="Email">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                        </svg>
-                    </a>
-                    <a href="https://github.com/NamhocFPT" class="hero__social-link" aria-label="GitHub">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                        </svg>
-                    </a>
-                    <a href="https://www.linkedin.com/in/hoài-nam-nguyễn-6a067a435" class="hero__social-link"
-                        aria-label="LinkedIn">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                        </svg>
+                <div class="intro__side" data-animate data-delay="120">
+                    <p>Based in Hung Yen, Viet Nam. I work with React, Node.js and REST APIs, and use AI coding tools
+                        in a spec-driven workflow. Recently I've also expanded into AI data: 2D/3D labeling and
+                        building annotation tools.</p>
+                    <a href="#experience" class="link-arrow">More about me
+                        <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
                     </a>
                 </div>
             </div>
-            <div class="hero__image" data-animate="fade-left">
-                <div class="hero__image-wrapper hero__image-wrapper--fan">
-                    <img src="img/personal/profile1.png" alt="Nguyen Hoai Nam"
-                        class="hero__profile-img hero__profile-img--3" />
-                    <img src="img/personal/profile.jpg" alt="Nguyen Hoai Nam"
-                        class="hero__profile-img hero__profile-img--2" />
-                    <img src="img/personal/profile1.png" alt="Nguyen Hoai Nam"
-                        class="hero__profile-img hero__profile-img--1" />
-                </div>
-                <div class="hero__image-decoration"></div>
-            </div>
-        </div>
-        <div class="hero__scroll-indicator">
-            <span>Scroll Down</span>
-            <div class="hero__scroll-arrow"></div>
-        </div>
-    </section>
 
-    <!-- ===== IT BERRIES SECTION ===== -->
-    <section class="experience" id="experience">
-        <div class="experience__inner container">
-            <div class="experience__text">
-                <h2 class="experience__title">Introduction</h2>
-                <p class="experience__description">
-                    Hi, I’m Nguyen Hoai Nam, a final-year Software Engineering student at FPT University Hanoi, focusing
-                    on Frontend Development.
+            <div class="container stats" data-animate>
+                <div class="stat"><span class="stat__num">5+</span><span class="stat__label">Web projects
+                        shipped</span></div>
+                <div class="stat"><span class="stat__num">FE+BE</span><span class="stat__label">React, Node.js,
+                        Express, REST APIs</span></div>
+                <div class="stat"><span class="stat__num">AI</span><span class="stat__label">Spec-driven development
+                        with AI coding tools</span></div>
+                <div class="stat"><span class="stat__num">7.8</span><span class="stat__label">GPA, Software
+                        Engineering, FPT University</span></div>
+            </div>
+        </section>
 
-                    For me, Frontend is more than just styling screens—it’s about understanding what happens under the
-                    hood, from state management to rendering performance and seamless user experience. I’m always
-                    curious to explore new web standards, eager to absorb feedback, and ready to adapt quickly to
-                    unfamiliar codebases.
-                </p>
-                <!-- <a href="#" class="btn btn--outline-light">READ MORE</a> -->
-            </div>
-            <div class="experience__logo">
-                <img src="img/personal/logo.svg" alt="Nguyen Hoai Nam Logo" class="experience__logo-img"
-                    style="border:none; padding:10px;" />
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== ABOUT SECTION ===== -->
-    <section class="about section" id="about">
-        <div class="container">
-            <div class="section-header" data-animate="fade-up">
-                <h2 class="section-header__title">ABOUT ME</h2>
-            </div>
-            <p class="about__description" data-animate="fade-up">
-                A passionate software engineering student at FPT University Hanoi, originally from Hung Yen. Driven by
-                curiosity and an open mindset, I'm always eager to learn, adapt, and innovate through hands-on
-                development.
-            </p>
-            <div class="about__separator">
-                <img src="img/separatorblack-1.png" alt="" class="separator-img" />
-                <div class="separator-line"></div>
-            </div>
-
-            <!-- Services -->
-            <div class="services" data-animate="fade-up">
-                <div class="service">
-                    <div class="service__icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.5">
-                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                            <line x1="8" y1="21" x2="16" y2="21"></line>
-                            <line x1="12" y1="17" x2="12" y2="21"></line>
-                        </svg>
-                    </div>
-                    <h3 class="service__title">DESIGN</h3>
-                    <p class="service__text">Crafting clean, intuitive, and modern UI layouts. Focusing on practical
-                        user flows, typography, and responsive design across all screen sizes.</p>
-                </div>
-                <div class="service">
-                    <div class="service__icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.5">
-                            <polyline points="16 18 22 12 16 6"></polyline>
-                            <polyline points="8 6 2 12 8 18"></polyline>
-                        </svg>
-                    </div>
-                    <h3 class="service__title">DEVELOPMENT</h3>
-                    <p class="service__text">Translating visual ideas and wireframes into clean, structured code. Always
-                        curious about efficient libraries, best practices, and performance.</p>
-                </div>
-                <div class="service">
-                    <div class="service__icon">
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="1.5">
-                            <path
-                                d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z">
-                            </path>
-                        </svg>
-                    </div>
-                    <h3 class="service__title">MAINTENANCE</h3>
-                    <p class="service__text">Refactoring code, fixing bugs, and improving UI responsiveness based on
-                        feedback to keep web applications running reliably.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== SKILLS SECTION ===== -->
-    <section class="skills-section section" id="skills">
-        <div class="container">
-            <div class="section-header" data-animate="fade-up">
-                <h2 class="section-header__title">SKILLS</h2>
-            </div>
-            <div class="skills-category" data-animate="fade-up">
-                <h3 class="skills-category__title">FRONT-END</h3>
-                <div class="skills-grid">
-                    <div class="skill-item">
-                        <img src="img/skills/html5.svg" alt="HTML5" class="skill-item__img" />
-                        <span class="skill-item__name">HTML5</span>
-                    </div>
-                    <div class="skill-item">
-                        <img src="img/skills/css3.svg" alt="CSS3" class="skill-item__img" />
-                        <span class="skill-item__name">CSS3</span>
-                    </div>
-                    <div class="skill-item">
-                        <img src="img/skills/javascript.svg" alt="JavaScript" class="skill-item__img" />
-                        <span class="skill-item__name">JAVASCRIPT</span>
-                    </div>
-                    <div class="skill-item">
-                        <img src="img/skills/react.svg" alt="React" class="skill-item__img" />
-                        <span class="skill-item__name">REACT</span>
-                    </div>
-                    <div class="skill-item">
-                        <img src="img/skills/bootstrap.svg" alt="Bootstrap" class="skill-item__img" />
-                        <span class="skill-item__name">BOOTSTRAP</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="skills-category" data-animate="fade-up">
-                <h3 class="skills-category__title">BACK-END</h3>
-                <div class="skills-grid">
-                    <div class="skill-item">
-                        <img src="img/skills/nodejs.svg" alt="NodeJS" class="skill-item__img" />
-                        <span class="skill-item__name">NODEJS</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="skills-category" data-animate="fade-up">
-                <h3 class="skills-category__title">DATABASE</h3>
-                <div class="skills-grid">
-                    <div class="skill-item">
-                        <img src="img/skills/mysql.svg" alt="MySQL" class="skill-item__img" />
-                        <span class="skill-item__name">MySQL</span>
-                    </div>
-                    <div class="skill-item">
-                        <img src="img/skills/mongodb.svg" alt="MongoDB" class="skill-item__img" />
-                        <span class="skill-item__name">MONGODB</span>
-                    </div>
-                    <div class="skill-item">
-                        <img src="img/skills/postgresql.png" alt="PostgreSQL" class="skill-item__img" />
-                        <span class="skill-item__name">POSTGRESQL</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="skills-category" data-animate="fade-up">
-                <h3 class="skills-category__title">OTHER SKILLS:</h3>
-                <div class="skills-grid skills-grid--small">
-                    <div class="skill-badge">Basic Conversational & Reading English</div>
-                    <div class="skill-badge">Communication & Presentation</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===== PORTFOLIO SECTION ===== -->
-    <section class="portfolio section" id="portfolio">
-        <div class="portfolio__header">
+        <!-- ===== EXPERIENCE ===== -->
+        <section class="experience section" id="experience">
             <div class="container">
-                <div class="section-header section-header--light" data-animate="fade-up">
-                    <h2 class="section-header__title">My Project</h2>
+                <div class="section-head" data-animate>
+                    <p class="eyebrow">Journey</p>
+                    <h2 class="section-title">Experience &amp; education</h2>
                 </div>
-            </div>
-        </div>
-        <div class="container">
-            <div class="portfolio__filter" data-animate="fade-up">
-                <button class="filter-btn filter-btn--active">ALL</button>
-                <button class="filter-btn">CODED</button>
-                <button class="filter-btn">DESIGNED</button>
-            </div>
-            <div class="portfolio__grid" data-animate="fade-up">
-                <div class="portfolio-card">
-                    <img src="img/web/project-1.jpg" alt="eatsome project" class="portfolio-card__image" />
-                    <div class="portfolio-card__overlay">
-                        <span class="portfolio-card__tag">coded, designed</span>
-                        <h3 class="portfolio-card__title">CareDose Page</h3>
-                        <p class="portfolio-card__desc">CareDose App Product Launch Landing Page</p>
-                        <div class="portfolio-card__actions">
-                            <a href="https://namhocfpt.github.io/CareDose_Page/#home"
-                                class="btn btn--small btn--outline-light">MORE</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-card">
-                    <img src="img/web/project-2.jpg" alt="E-commerce Dashboard" class="portfolio-card__image" />
-                    <div class="portfolio-card__overlay">
-                        <span class="portfolio-card__tag">coded, designed</span>
-                        <h3 class="portfolio-card__title">SmartEdu Website</h3>
-                        <p class="portfolio-card__desc">Software for study support and mock exams for students and
-                            teachers.</p>
-                        <div class="portfolio-card__actions">
-                            <a href="https://github.com/NamhocFPT/FE_WDP"
-                                class="btn btn--small btn--outline-light">MORE</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-card">
-                    <img src="img/web/project-3.jpg" alt="SmarTracking Website" class="portfolio-card__image" />
-                    <div class="portfolio-card__overlay">
-                        <span class="portfolio-card__tag">coded, designed</span>
-                        <h3 class="portfolio-card__title">SmarTracking Website</h3>
-                        <p class="portfolio-card__desc">The project integrates with an AI-supported camera system to
-                            facilitate security monitoring across the entire campus.</p>
-                        <div class="portfolio-card__actions">
-                            <a href="https://github.com/NamhocFPT/FE_SmartTracking"
-                                class="btn btn--small btn--outline-light">MORE</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-card">
-                    <img src="img/web/project-4.jpg" alt="F-Commerce Website" class="portfolio-card__image" />
-                    <div class="portfolio-card__overlay">
-                        <span class="portfolio-card__tag">coded, designed</span>
-                        <h3 class="portfolio-card__title">F-Commerce Website</h3>
-                        <p class="portfolio-card__desc">Project to build an e-commerce website interface using React.js.
-                        </p>
-                        <div class="portfolio-card__actions">
-                            <a href="https://github.com/DukTai-NDT/FER202_GROUP5_PRJ/tree/master/confident-store"
-                                class="btn btn--small btn--outline-light">MORE</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <p class="portfolio__footer" data-animate="fade-up">And there's more on my GitHub!</p>
-        </div>
-    </section>
 
-    <!-- ===== CONTACT SECTION ===== -->
-    <section class="contact section" id="contact">
-        <div class="container">
-            <div class="section-header" data-animate="fade-up">
-                <h2 class="section-header__title">CONTACT</h2>
+                <ol class="timeline">
+                    <li class="timeline__item" data-animate>
+                        <span class="timeline__date">05/2025 – 12/2025</span>
+                        <div>
+                            <h3 class="timeline__role">Front-end Developer</h3>
+                            <p class="timeline__org">SmartLAB</p>
+                            <ul class="timeline__list">
+                                <li>Worked with engineering teams on mobile app projects, turning UI/UX designs into
+                                    production-ready features.</li>
+                                <li>Interfaced with lab IoT devices and supported quality testing on physical devices.
+                                </li>
+                                <li>Built a solid base in system architecture, clean code and requirement analysis.
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="timeline__item" data-animate>
+                        <span class="timeline__date">2022 – 2026</span>
+                        <div>
+                            <h3 class="timeline__role">Bachelor of Software Engineering</h3>
+                            <p class="timeline__org">FPT University · GPA 7.8 / 10</p>
+                            <ul class="timeline__list">
+                                <li>Certificate: Basics of Web Development &amp; Coding, University of Michigan
+                                    (06/2024).</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="timeline__item timeline__item--extra" data-animate>
+                        <span class="timeline__date">Recent · add-on</span>
+                        <div>
+                            <h3 class="timeline__role">AI Data Annotation &amp; Tooling</h3>
+                            <p class="timeline__org">Additional skills alongside development</p>
+                            <ul class="timeline__list">
+                                <li>Labeled 2D (bounding box, polygon, segmentation, keypoint) and 3D (point cloud,
+                                    3D cuboid) data for computer-vision datasets.</li>
+                                <li>Built <strong>LabelForge</strong>, an annotation tool where AI pre-labels the data
+                                    and annotators only fix the uncertain parts.</li>
+                            </ul>
+                        </div>
+                    </li>
+                </ol>
             </div>
-            <p class="contact__description" data-animate="fade-up">
-                Nulla in velit a metus rhoncus tempus. Nulla congue nulla vel sem varius
-                finibus. Sed ornare sit amet lorem sed viverra. In vel urna quis libero viverra facilisis ut ac
-                est.
-            </p>
-            <form action="https://formsubmit.co/hoainguyennam10@gmail.com" method="POST" class="contact__form"
-                data-animate="fade-up" id="contactForm">
-                <input type="hidden" name="_subject" value="New submission from Portfolio Contact Form!">
-                <input type="hidden" name="_captcha" value="false">
-                <div class="form-row">
-                    <div class="form-group">
-                        <input type="text" id="name" name="name" class="form-input" placeholder=" " required />
-                        <label for="name" class="form-label">ENTER YOUR NAME*</label>
-                        <div class="form-line"></div>
+        </section>
+
+        <!-- ===== SKILLS (DARK) ===== -->
+        <section class="skills section" id="skills">
+            <div class="container">
+                <h2 class="skills__title" data-animate>Skills that fuel<br>my passion</h2>
+
+                <div class="bento">
+                    <article class="card card--wide card--accent" data-animate>
+                        <div class="icons">
+                            <img src="img/skills/html5.svg" alt="HTML5" /><img src="img/skills/css3.svg" alt="CSS3" />
+                            <img src="img/skills/javascript.svg" alt="JavaScript" /><img src="img/skills/react.svg"
+                                alt="React" /><img src="img/skills/bootstrap.svg" alt="Bootstrap" />
+                            <span class="icon-text">Tailwind</span>
+                        </div>
+                        <h3 class="card__title">Front-End Development</h3>
+                        <p class="card__text">HTML5, CSS3, JavaScript (ES6+), React.js, Tailwind CSS, Bootstrap.
+                            Responsive web design and component-driven development.</p>
+                    </article>
+
+                    <article class="card" data-animate>
+                        <div class="icons">
+                            <img src="img/skills/nodejs.svg" alt="Node.js" />
+                            <span class="icon-text">Express</span><span class="icon-text">REST</span>
+                        </div>
+                        <h3 class="card__title">Back-End Development</h3>
+                        <p class="card__text">Node.js and Express.js, RESTful APIs and business logic.</p>
+                    </article>
+
+                    <article class="card" data-animate>
+                        <div class="icons">
+                            <img src="img/skills/postgresql.png" alt="PostgreSQL" /><img src="img/skills/mysql.svg"
+                                alt="MySQL" /><img src="img/skills/mongodb.svg" alt="MongoDB" />
+                        </div>
+                        <h3 class="card__title">Database</h3>
+                        <p class="card__text">PostgreSQL, MySQL, SQL Server and MongoDB.</p>
+                    </article>
+
+                    <article class="card" data-animate>
+                        <div class="icons">
+                            <img src="img/skills/github.svg" alt="GitHub" /><img src="img/skills/figma.svg"
+                                alt="Figma" />
+                            <span class="icon-text">Postman</span>
+                        </div>
+                        <h3 class="card__title">Tools &amp; Collaboration</h3>
+                        <p class="card__text">GitHub, Figma, Postman. English reading and communication.</p>
+                    </article>
+
+                    <article class="card" data-animate>
+                        <div class="chips">
+                            <span class="chip">Claude</span><span class="chip">Cursor</span>
+                            <span class="chip">ChatGPT</span><span class="chip">Antigravity</span>
+                        </div>
+                        <h3 class="card__title">AI-Assisted Development</h3>
+                        <p class="card__text">Spec-driven and agent-driven development: EARS notation,
+                            AGENTS.md / CLAUDE.md context, structured prompting.</p>
+                    </article>
+                </div>
+
+                <div class="extra" data-animate>
+                    <p class="extra__label"><span>+</span> Also expanded into</p>
+                    <div class="extra__grid">
+                        <article class="extra__card">
+                            <h3>2D Data Annotation</h3>
+                            <p>Bounding box, polygon, segmentation and keypoint labeling for computer-vision datasets.
+                            </p>
+                        </article>
+                        <article class="extra__card">
+                            <h3>3D Data Annotation</h3>
+                            <p>Point cloud labeling and 3D cuboids, keeping objects consistent across frames.</p>
+                        </article>
+                        <article class="extra__card">
+                            <h3>Annotation Tooling</h3>
+                            <p>Built <a href="https://app.labelforge.bid/" target="_blank" rel="noopener">LabelForge</a>,
+                                where AI pre-labels data and annotators only fix the doubtful parts.</p>
+                        </article>
                     </div>
-                    <div class="form-group">
-                        <input type="email" id="email" name="email" class="form-input" placeholder=" " required />
-                        <label for="email" class="form-label">ENTER YOUR EMAIL*</label>
-                        <div class="form-line"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== PROJECTS ===== -->
+        <section class="projects section" id="projects">
+            <div class="container">
+                <div class="projects__head">
+                    <h2 class="section-title section-title--xl" data-animate>Impressive works</h2>
+                    <p class="projects__note" data-animate data-delay="120">A selection of projects that show my
+                        passion for building useful, well-crafted web products.</p>
+                </div>
+
+                <div class="filters" data-animate>
+                    <button class="filter is-active" data-filter="all">All</button>
+                    <button class="filter" data-filter="web">Web apps</button>
+                    <button class="filter" data-filter="ai">AI-powered</button>
+                </div>
+
+                <div class="work-grid">
+
+                    <a class="work" data-cat="ai web" href="https://github.com/NamhocFPT/FE_SmartTracking"
+                        target="_blank" rel="noopener" data-animate>
+                        <div class="work__media"><img src="img/web/project-3.jpg" alt="SmarTracking" loading="lazy" />
+                        </div>
+                        <div class="work__meta">
+                            <h3 class="work__title"><span class="work__icon"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>SmarTracking</h3>
+                            <p class="work__desc">AI camera platform for campus security: real-time intrusion alerts and
+                                facial recognition.</p>
+                            <div class="tags"><span>React</span><span>Tailwind</span><span>REST API</span></div>
+                        </div>
+                    </a>
+
+                    <a class="work" data-cat="ai web" href="https://github.com/NamhocFPT/FE_WDP" target="_blank"
+                        rel="noopener" data-animate>
+                        <div class="work__media"><img src="img/web/project-2.jpg" alt="Smart Edu LMS" loading="lazy" />
+                        </div>
+                        <div class="work__meta">
+                            <h3 class="work__title"><span class="work__icon"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>Smart Edu LMS</h3>
+                            <p class="work__desc">Learning management system with AI-generated quizzes and AI-assisted
+                                grading feedback.</p>
+                            <div class="tags"><span>React</span><span>Node.js</span><span>PostgreSQL</span></div>
+                        </div>
+                    </a>
+
+                    <a class="work" data-cat="web" href="https://namhocfpt.github.io/CareDose_Page/#home"
+                        target="_blank" rel="noopener" data-animate>
+                        <div class="work__media"><img src="img/web/project-1.jpg" alt="CareDose landing page" loading="lazy"
+                                /></div>
+                        <div class="work__meta">
+                            <h3 class="work__title"><span class="work__icon"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>CareDose Page</h3>
+                            <p class="work__desc">Product launch landing page for the CareDose app.</p>
+                            <div class="tags"><span>HTML</span><span>CSS</span><span>Design</span></div>
+                        </div>
+                    </a>
+
+                    <a class="work" data-cat="web"
+                        href="https://github.com/DukTai-NDT/FER202_GROUP5_PRJ/tree/master/confident-store"
+                        target="_blank" rel="noopener" data-animate>
+                        <div class="work__media"><img src="img/web/project-4.jpg" alt="F-Commerce" loading="lazy" />
+                        </div>
+                        <div class="work__meta">
+                            <h3 class="work__title"><span class="work__icon"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>F-Commerce</h3>
+                            <p class="work__desc">E-commerce website interface built with React.js.</p>
+                            <div class="tags"><span>React</span><span>Bootstrap</span></div>
+                        </div>
+                    </a>
+
+                    <a class="work work--featured" data-cat="ai" href="https://app.labelforge.bid/" target="_blank"
+                        rel="noopener" data-animate>
+                        <div class="work__media work__media--forge">
+                            <div class="forge">
+                                <div class="forge__bar"><i></i><i></i><i></i><span>LabelForge</span></div>
+                                <div class="forge__body">
+                                    <aside class="forge__side">
+                                        <span class="is-on">Box</span><span>Polygon</span><span>Cuboid</span><span>Review</span>
+                                    </aside>
+                                    <div class="forge__canvas">
+                                        <span class="bbox bbox--a"><em>car · AI 0.94</em></span>
+                                        <span class="bbox bbox--b bbox--warn"><em>bike · check 0.38</em></span>
+                                        <span class="bbox bbox--c"><em>person · AI 0.88</em></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="work__meta">
+                            <h3 class="work__title"><span class="work__icon"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>LabelForge</h3>
+                            <p class="work__desc">AI-assisted annotation tool: AI pre-labels the data, annotators only
+                                fix the doubtful parts.</p>
+                            <div class="tags"><span>Annotation</span><span>AI pre-label</span><span>2D / 3D</span></div>
+                        </div>
+                    </a>
+                </div>
+
+                <a href="https://github.com/NamhocFPT" target="_blank" rel="noopener" class="pill-link" data-animate>
+                    Explore more on GitHub
+                    <svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" /></svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- ===== CONTACT ===== -->
+        <section class="contact section" id="contact">
+            <div class="container">
+                <p class="eyebrow" data-animate>That's all for now.</p>
+                <div class="contact__head">
+                    <h2 class="contact__title" data-animate>Got a project in mind?<br>Let's talk</h2>
+                    <button class="contact__cta" id="openForm" type="button">Get in touch</button>
+                </div>
+                <div class="contact__line"></div>
+                <div class="contact__info">
+                    <div><span>Email</span><a href="mailto:hoainguyennam10@gmail.com">hoainguyennam10@gmail.com</a>
                     </div>
+                    <div><span>GitHub</span><a href="https://github.com/NamhocFPT" target="_blank"
+                            rel="noopener">github.com/NamhocFPT</a></div>
+                    <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/namhocfpt" target="_blank"
+                            rel="noopener">linkedin.com/in/namhocfpt</a></div>
                 </div>
-                <div class="form-group">
-                    <input type="tel" id="phone" name="phone" class="form-input" placeholder=" " />
-                    <label for="phone" class="form-label">PHONE NUMBER</label>
-                    <div class="form-line"></div>
-                </div>
-                <div class="form-group">
-                    <textarea id="message" name="message" class="form-input form-textarea" placeholder=" "
-                        required></textarea>
-                    <label for="message" class="form-label">YOUR MESSAGE*</label>
-                    <div class="form-line"></div>
-                </div>
-                <button type="submit" class="btn btn--outline btn--submit">SUBMIT</button>
-            </form>
-        </div>
-    </section>
+
+                <form action="https://formsubmit.co/hoainguyennam10@gmail.com" method="POST" class="contact__form"
+                    id="contactForm">
+                    <input type="hidden" name="_subject" value="New submission from Portfolio Contact Form!">
+                    <input type="hidden" name="_captcha" value="false">
+                    <div class="form-row">
+                        <label class="field"><span>Your name*</span><input type="text" name="name" required /></label>
+                        <label class="field"><span>Your email*</span><input type="email" name="email"
+                                required /></label>
+                    </div>
+                    <label class="field"><span>Message*</span><textarea name="message" rows="4"
+                            required></textarea></label>
+                    <button type="submit" class="btn-send">Send message</button>
+                </form>
+            </div>
+        </section>
+    </main>
 
     <!-- ===== FOOTER ===== -->
-    <footer class="footer" id="footer">
-        <div class="container">
-            <a href="#hero" class="footer__back-to-top">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z" />
-                </svg>
-                <span>BACK TO TOP</span>
+    <footer class="footer">
+        <div class="footer__top container">
+            <p>your friendly data &amp; code builder</p>
+            <a href="#hero" class="footer__up" aria-label="Back to top">
+                <svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
             </a>
-            <p class="footer__copyright">&copy; 2026 Nguyen Hoai Nam. All Rights Reserved.</p>
-            <div class="footer__socials">
-                <a href="https://mail.google.com/mail/u/0/#inbox?compose=new" class="footer__social-link"
-                    aria-label="Email">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                    </svg>
-                </a>
-                <a href="https://github.com/NamhocFPT" class="footer__social-link" aria-label="GitHub">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                    </svg>
-                </a>
-                <a href="https://www.linkedin.com/in/hoài-nam-nguyễn-6a067a435" class="footer__social-link"
-                    aria-label="LinkedIn">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path
-                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                    </svg>
-                </a>
+        </div>
+        <div class="marquee footer__marquee" aria-hidden="true">
+            <div class="marquee__track marquee__track--slow">
+                <span>Nguyen Hoai Nam ✦&nbsp;</span><span>Nguyen Hoai Nam ✦&nbsp;</span>
             </div>
         </div>
+        <p class="footer__copy container">© 2026 Nguyen Hoai Nam. All rights reserved.</p>
     </footer>
 
-    <!-- ===== SCRIPTS ===== -->
     <script>
-        // Navbar scroll effect
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('navbar--scrolled');
-            } else {
-                navbar.classList.remove('navbar--scrolled');
-            }
-        });
-
-        // Mobile nav toggle
-        const navToggle = document.getElementById('navToggle');
-        const navLinks = document.querySelector('.navbar__links');
-        navToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('navbar__links--open');
-            navToggle.classList.toggle('navbar__toggle--active');
-        });
-
-        // Close mobile nav on link click
-        document.querySelectorAll('.navbar__link').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('navbar__links--open');
-                navToggle.classList.remove('navbar__toggle--active');
-            });
-        });
-
-        // Scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const delay = entry.target.dataset.delay || 0;
-                    setTimeout(() => {
-                        entry.target.classList.add('animate-in');
-                    }, delay);
-                    observer.unobserve(entry.target);
+        // Reveal on scroll
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    setTimeout(() => e.target.classList.add('is-in'), +(e.target.dataset.delay || 0));
+                    io.unobserve(e.target);
                 }
             });
-        }, observerOptions);
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+        document.querySelectorAll('[data-animate]').forEach(el => io.observe(el));
 
-        document.querySelectorAll('[data-animate]').forEach(el => {
-            observer.observe(el);
+        // Highlight the dock item of the section in view
+        const dockItems = [...document.querySelectorAll('.dock__item')];
+        const spy = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    dockItems.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id));
+                }
+            });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        document.querySelectorAll('main section[id]').forEach(s => spy.observe(s));
+
+        // Topbar background after scrolling
+        const topbar = document.getElementById('topbar');
+        addEventListener('scroll', () => topbar.classList.toggle('is-scrolled', scrollY > 40), { passive: true });
+
+        // Project filter
+        document.querySelectorAll('.filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelector('.filter.is-active').classList.remove('is-active');
+                btn.classList.add('is-active');
+                const f = btn.dataset.filter;
+                document.querySelectorAll('.work').forEach(w => {
+                    w.classList.toggle('is-hidden', f !== 'all' && !w.dataset.cat.split(' ').includes(f));
+                });
+            });
         });
 
-        // Portfolio filter
-        document.querySelectorAll('.filter-btn').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelector('.filter-btn--active').classList.remove('filter-btn--active');
-                btn.classList.add('filter-btn--active');
-            });
+        // "Get in touch" reveals the form
+        const form = document.getElementById('contactForm');
+        document.getElementById('openForm').addEventListener('click', () => {
+            form.classList.add('is-open');
+            form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            setTimeout(() => form.querySelector('input[name="name"]').focus({ preventScroll: true }), 400);
         });
     </script>
 </body>

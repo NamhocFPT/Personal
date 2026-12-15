@@ -1,138 +1,132 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
-/* ===== CSS Reset ===== */
+/* ===== Reset ===== */
 *,
 *::before,
 *::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
 }
 
-/* ===== CSS Variables ===== */
+/* ===== Design tokens (from the Figma "Portfolio" community file) ===== */
 :root {
-    /* Colors */
-    --color-black: #0a0a0a;
-    --color-dark: #1a1a1a;
-    --color-dark-gray: #2a2a2a;
-    --color-gray: #909090;
-    --color-light-gray: #d7d7d7;
-    --color-lighter-gray: #8b8b8b;
-    --color-white: #ffffff;
-    --color-off-white: #fffafa;
-    --color-muted: #7c7c7c;
-    --color-accent: #c4c4c4;
+    --black: #0b0b0b;
+    --ink: #111111;
+    --card: #1b1b1b;
+    --card-2: #232323;
+    --line-dark: #2c2c2c;
+    --white: #ffffff;
+    --paper: #f6f6f4;
+    --gray-100: #ececec;
+    --gray-300: #c9c9c9;
+    --gray-500: #8a8a8a;
+    --gray-700: #4a4a4a;
+    --accent: #4f5bea;
+    --accent-2: #7c86ff;
+    --warn: #ffb547;
+    --ok: #3ddc97;
 
-    /* Fonts */
-    --font-primary: 'Inter', sans-serif;
-    --font-heading: 'Poppins', sans-serif;
+    --font: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
 
-    /* Spacing */
-    --space-xs: 0.5rem;
-    --space-sm: 1rem;
-    --space-md: 1.5rem;
-    --space-lg: 2rem;
-    --space-xl: 3rem;
-    --space-2xl: 4rem;
-    --space-3xl: 6rem;
-    --space-4xl: 8rem;
-
-    /* Container */
-    --container-max: 1200px;
-    --container-padding: 2rem;
-
-    /* Transitions */
-    --transition-fast: 0.2s ease;
-    --transition-normal: 0.3s ease;
-    --transition-slow: 0.5s ease;
-
-    /* Shadows */
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
-    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
-    --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.2);
+    --container: 1200px;
+    --pad: clamp(1.25rem, 4vw, 2.5rem);
+    --radius: 18px;
+    --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
 html {
     scroll-behavior: smooth;
-    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
-    font-family: var(--font-primary);
-    color: var(--color-black);
-    background-color: var(--color-white);
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--white);
     line-height: 1.6;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
 }
 
 a {
-    text-decoration: none;
     color: inherit;
-    transition: color var(--transition-fast);
+    text-decoration: none;
 }
 
-ul, ol {
+ul,
+ol {
     list-style: none;
 }
 
 img {
     max-width: 100%;
-    height: auto;
     display: block;
 }
 
+button,
+input,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
 button {
-    font-family: inherit;
     cursor: pointer;
-    border: none;
-    outline: none;
+    border: 0;
     background: none;
 }
 
-input, textarea {
-    font-family: inherit;
-    border: none;
-    outline: none;
+svg {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
-/* Utility: Container */
 .container {
-    max-width: var(--container-max);
+    max-width: var(--container);
     margin: 0 auto;
-    padding: 0 var(--container-padding);
+    padding: 0 var(--pad);
 }
 
-/* Utility: Section */
 .section {
-    padding: var(--space-4xl) 0;
+    padding: clamp(4.5rem, 10vw, 8rem) 0;
 }
 
-/* Focus styles */
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-    outline: 2px solid #4a90e2;
-    outline-offset: 2px;
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
-/* Scrollbar styling */
-::-webkit-scrollbar {
-    width: 8px;
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 6px;
 }
 
-::-webkit-scrollbar-track {
-    background: var(--color-dark);
+::selection {
+    background: var(--accent);
+    color: var(--white);
 }
 
-::-webkit-scrollbar-thumb {
-    background: var(--color-gray);
-    border-radius: 4px;
-}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 
-::-webkit-scrollbar-thumb:hover {
-    background: var(--color-lighter-gray);
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }
